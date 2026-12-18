@@ -82,3 +82,12 @@ footer a{color:#deddf2;text-decoration:none}footer a:hover{color:var(--yellow)}
 .dd-menu a:hover{background:#f2f0ff}
 .nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{display:block}
 @media(max-width:800px){.nav-dd{display:none}}
+
+
+/* Seznam SSP – postranní reklamní plochy */
+.ssp-side-ad{position:fixed;top:220px;width:300px;height:600px;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.ssp-side-ad-left{left:16px}
+.ssp-side-ad-right{right:16px}
+.ssp-side-ad>div{width:300px;min-height:250px}
+@media(max-width:1500px){.ssp-side-ad{display:none}}
+@media(max-height:700px){.ssp-side-ad{top:150px;height:500px}}
