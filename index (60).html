@@ -94,5 +94,25 @@
     </section>
   </div>
 <script src="/assets/report.js" defer></script>
+
+<script>
+  // Seznam SSP: vyžádat obě reklamní zóny až po vložení jejich HTML elementů.
+  if (window.sssp && typeof window.sssp.getAds === "function") {
+    window.sssp.getAds([
+      { zoneId: 441131, id: "ssp-zone-441131" },
+      { zoneId: 441134, id: "ssp-zone-441134" }
+    ]);
+  } else {
+    window.addEventListener("load", function () {
+      if (window.sssp && typeof window.sssp.getAds === "function") {
+        window.sssp.getAds([
+          { zoneId: 441131, id: "ssp-zone-441131" },
+          { zoneId: 441134, id: "ssp-zone-441134" }
+        ]);
+      }
+    });
+  }
+</script>
+
 </body>
 </html>
