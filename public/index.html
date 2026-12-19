@@ -375,6 +375,30 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
+
+<style id="seznam-ssp-side-rails">
+/* Seznam reklamy pouze v postranních pruzích na širokých desktopových obrazovkách. */
+.ssp-ad-rail {
+  display: none;
+  position: fixed;
+  top: clamp(180px, 30vh, 360px);
+  width: 300px;
+  height: 250px;
+  z-index: 12;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.ssp-ad-rail > div {
+  width: 300px;
+  height: 250px;
+}
+.ssp-ad-rail-left { left: calc(50% - 860px); }
+.ssp-ad-rail-right { right: calc(50% - 860px); }
+@media (min-width: 1760px) {
+  .ssp-ad-rail { display: block; }
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><button class="js-start" type="button">🎁 Najdi dárek za minutu – zdarma a bez registrace <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -393,6 +417,15 @@
       </nav>
     </div>
   </header>
+
+<div class="ssp-ad-rail ssp-ad-rail-left" aria-label="Reklama">
+  <div id="ssp-zone-441131"></div>
+</div>
+<div class="ssp-ad-rail ssp-ad-rail-right" aria-label="Reklama">
+  <div id="ssp-zone-441134"></div>
+</div>
+
+
 
   <div id="home">
     <section class="hero2">
@@ -1163,5 +1196,49 @@
       }finally{button.disabled=false;button.textContent="Odeslat hlášení";}
     });
   </script>
+
+<script id="seznam-ssp-consent-loader">
+(function () {
+  var requested = false;
+  function requestSeznamAds() {
+    if (requested) return;
+    requested = true;
+    var script = document.createElement("script");
+    script.src = "https://ssp.seznam.cz/static/js/ssp.js";
+    script.onload = function () {
+      if (!window.sssp || typeof window.sssp.getAds !== "function") {
+        console.error("Seznam SSP: výdejový skript se nepodařilo inicializovat.");
+        return;
+      }
+      window.sssp.getAds([
+        { zoneId: 441131, id: "ssp-zone-441131", width: 300, height: 250 },
+        { zoneId: 441134, id: "ssp-zone-441134", width: 300, height: 250 }
+      ]);
+    };
+    script.onerror = function () {
+      requested = false;
+      console.error("Seznam SSP: výdejový skript se nepodařilo načíst.");
+    };
+    document.head.appendChild(script);
+  }
+
+  function handleConsent(tcData, success) {
+    if (!success || !tcData) return;
+    /* V EHP spouštíme SSP až po souhlasu s ukládáním/přístupem do zařízení (TCF Purpose 1).
+       Mimo působnost GDPR lze reklamu načíst standardně. */
+    if (tcData.gdprApplies === false ||
+        (tcData.purpose && tcData.purpose.consents && tcData.purpose.consents[1] === true)) {
+      requestSeznamAds();
+    }
+  }
+
+  if (typeof window.__tcfapi === "function") {
+    window.__tcfapi("addEventListener", 2, handleConsent);
+  } else {
+    console.warn("Seznam SSP: čeká se na TCF rozhraní CMP; reklama zatím nebyla vyžádána.");
+  }
+})();
+</script>
+
 </body>
 </html>
