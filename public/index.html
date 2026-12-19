@@ -395,8 +395,17 @@
 .ssp-ad-rail-left { left: max(12px, calc(50% - 600px)); }
 .ssp-ad-rail-right { right: max(12px, calc(50% - 600px)); }
 /* Reklamy se ukážou, jen když je dost místa vedle hlavního obsahu. */
-@media (min-width: 1220px) {
-  .ssp-ad-rail { display: block; }
+@media (min-width: 1000px) {
+  .ssp-ad-rail { display: block; left: 12px; right: 12px; }
+  .ssp-ad-rail-left { right: auto; }
+  .ssp-ad-rail-right { left: auto; }
+  body > main {
+    width: calc(100vw - 380px);
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 </style>
 
