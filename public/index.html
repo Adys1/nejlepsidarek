@@ -377,32 +377,26 @@
   </script>
 
 <style id="seznam-ssp-side-rails">
-/* Seznam reklamy pouze v postranních pruzích na širokých desktopových obrazovkách. */
+/* Seznam reklamy 160 × 600 pouze v postranních pruzích. */
 .ssp-ad-rail {
   display: none;
   position: fixed;
-  top: clamp(180px, 30vh, 360px);
-  width: 300px;
-  height: 250px;
+  top: clamp(110px, 18vh, 220px);
+  width: 160px;
+  height: 600px;
   z-index: 12;
   overflow: hidden;
   box-sizing: border-box;
 }
 .ssp-ad-rail > div {
-  width: 300px;
-  height: 250px;
+  width: 160px;
+  height: 600px;
 }
-.ssp-ad-rail-left { left: max(20px, calc(50% - 870px)); }
-.ssp-ad-rail-right { right: max(20px, calc(50% - 870px)); }
-/* Na notebooku rezervujeme pro reklamy 300 px po obou stranách
-   a 10 px mezeru od hlavního obsahu, aby se nic nepřekrývalo. */
-@media (min-width: 1380px) {
+.ssp-ad-rail-left { left: max(12px, calc(50% - 570px)); }
+.ssp-ad-rail-right { right: max(12px, calc(50% - 570px)); }
+/* Reklamy se ukážou, jen když je dost místa vedle hlavního obsahu. */
+@media (min-width: 1220px) {
   .ssp-ad-rail { display: block; }
-  body > main {
-    width: auto;
-    max-width: min(1100px, calc(100vw - 660px));
-    box-sizing: border-box;
-  }
 }
 </style>
 
@@ -427,10 +421,10 @@
   </header>
 
 <div class="ssp-ad-rail ssp-ad-rail-left" aria-label="Reklama">
-  <div id="ssp-zone-441131"></div>
+  <div id="ssp-zone-441173"></div>
 </div>
 <div class="ssp-ad-rail ssp-ad-rail-right" aria-label="Reklama">
-  <div id="ssp-zone-441134"></div>
+  <div id="ssp-zone-441176"></div>
 </div>
 
 
@@ -1216,8 +1210,8 @@
     }
     requested = true;
     window.sssp.getAds([
-      { zoneId: 441131, id: "ssp-zone-441131", width: 300, height: 250 },
-      { zoneId: 441134, id: "ssp-zone-441134", width: 300, height: 250 }
+      { zoneId: 441173, id: "ssp-zone-441173", width: 160, height: 600 },
+      { zoneId: 441176, id: "ssp-zone-441176", width: 160, height: 600 }
     ]);
   }
 
