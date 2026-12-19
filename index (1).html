@@ -2,119 +2,28 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<script>if(location.protocol==="http:"&&location.hostname.endsWith(".workers.dev"))location.replace("https:"+location.href.slice(5));</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12336E">
-<script src="https://web.cmp.usercentrics.eu/tcf/stub.js"></script>
-<script id="usercentrics-cmp" src="https://web.cmp.usercentrics.eu/ui/loader.js" data-settings-id="_YSdIiLvRVES9q" async></script>
-<title>O provozovateli webu | Nejlepší dárek</title>
-<meta name="description" content="Informace o provozovateli webu Nejlepší dárek: kdo web vytváří, jak funguje, z čeho se financuje a jak mě kontaktovat.">
-<meta name="author" content="Nejlepší dárek">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="canonical" href="https://nejlepsidarek.darkomat.workers.dev/o-provozovateli/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="cs_CZ">
-<meta property="og:site_name" content="Nejlepší dárek">
-<meta property="og:title" content="O provozovateli webu | Nejlepší dárek">
-<meta property="og:description" content="Informace o provozovateli webu Nejlepší dárek: kdo web vytváří, jak funguje, z čeho se financuje a jak mě kontaktovat.">
-<meta property="og:url" content="https://nejlepsidarek.darkomat.workers.dev/o-provozovateli/">
-<meta property="og:image" content="https://nejlepsidarek.darkomat.workers.dev/og-nejlepsi-darek-logo.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="O provozovateli webu | Nejlepší dárek">
-<meta name="twitter:description" content="Informace o provozovateli webu Nejlepší dárek: kdo web vytváří, jak funguje, z čeho se financuje a jak mě kontaktovat.">
-<meta name="twitter:image" content="https://nejlepsidarek.darkomat.workers.dev/og-nejlepsi-darek-logo.png">
-<link rel="stylesheet" href="/assets/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "O provozovateli webu", "url": "https://nejlepsidarek.darkomat.workers.dev/o-provozovateli/", "description": "Informace o provozovateli webu Nejlepší dárek: kdo web vytváří, jak funguje, z čeho se financuje a jak mě kontaktovat.", "inLanguage": "cs-CZ", "isPartOf": {"@id": "https://nejlepsidarek.darkomat.workers.dev/#website"}}</script>
 
-  <script src="https://ssp.seznam.cz/static/js/ssp.js"></script>
-  <style id="ssp-side-ad-layout">
-/* Seznam reklamy: samostatné boční sloupce, nikdy přes text */
-.ssp-side-ad{display:none}
-@media (min-width:1760px){
-  .ssp-side-ad{
-    display:flex; position:fixed; top:180px; width:300px; height:600px;
-    z-index:4; align-items:flex-start; justify-content:center;
-    overflow:visible; pointer-events:auto;
+
+
+<script id="seznam-ssp-request">
+(function () {
+  var zones = [
+    { zoneId: 441131, id: "ssp-zone-441131", width: 300, height: 250 },
+    { zoneId: 441134, id: "ssp-zone-441134", width: 300, height: 250 }
+  ];
+  function requestAds() {
+    if (window.sssp && typeof window.sssp.getAds === "function") {
+      window.sssp.getAds(zones);
+    } else {
+      console.error("Seznam SSP: výdejový skript ssp.js se nepodařilo načíst.");
+    }
   }
-  .ssp-side-ad-left{left:calc((100vw - 1100px)/2 - 320px)}
-  .ssp-side-ad-right{right:calc((100vw - 1100px)/2 - 320px)}
-  .ssp-side-ad>div{width:300px; min-height:250px}
-}
-</style>
-</head>
-<body>
-<div class="topbar"><a href="/">🎁 Najdi dárek za minutu – zdarma a bez registrace →</a></div>
-<header class="site-header"><div class="nav-inner">
-<a class="brand" href="/" aria-label="Nejlepší dárek – úvodní stránka"><img src="/favicon.svg" alt="Logo Nejlepší dárek" width="45" height="45"><span>Nejlepší dárek</span></a>
-<nav class="nav" aria-label="Hlavní menu"><a href="/#jak">Jak to funguje</a><a href="/#vyber">Pro koho</a><a href="/#tipy">Tipy</a><a href="/blog/">Blog</a><a href="/#faq">Časté dotazy</a><a href="/#autor">O autorovi</a><a href="/#kontakt">Kontakt</a><a class="nav-btn" href="/">NAJÍT DÁREK</a></nav>
-</div></header>
-<aside class="ssp-side-ad ssp-side-ad-left" aria-label="Reklama"><div id="ssp-zone-441131"></div></aside>
-<aside class="ssp-side-ad ssp-side-ad-right" aria-label="Reklama"><div id="ssp-zone-441134"></div></aside>
-
-
-<main class="page"><nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Domů</a> › O provozovateli webu</nav>
-<article class="post"><h1>O provozovateli webu</h1>
-<p class="lead">Web Nejlepší dárek provozuje a vytváří Adam Schauer. Je to osobní projekt, který pomáhá najít nápad na dárek podle toho, komu ho kupuješ, k jaké příležitosti a v jakém rozpočtu.</p>
-<h2>Provozovatel a kontakt</h2>
-<p><strong>Provozovatel:</strong> Adam Schauer<br><strong>E-mail:</strong> <a href="mailto:nejlepsi.darek@email.cz">nejlepsi.darek@email.cz</a><br><strong>Web:</strong> nejlepsidarek.darkomat.workers.dev</p>
-<p>Pokud máš dotaz, nápad na vylepšení nebo jsi našel chybu, napiš mi e-mailem, použij <a href="/#kontakt">kontaktní formulář</a> na úvodní stránce, nebo tlačítko „Nahlásit chybu“ v pravém dolním rohu.</p>
-<h2>O čem web je</h2>
-<p>Kvíz položí pět krátkých otázek (komu dárek kupuješ, příležitost, zájmy, rozpočet, typ dárku a rychlost) a podle odpovědí vybere inspirativní tipy. V <a href="/blog/">blogu</a> najdeš delší články s radami, jak vybrat dárek pro konkrétní lidi a příležitosti.</p>
-<h2>Jak vznikají tipy a články</h2>
-<p>Tipy jsou orientační inspirace, nikoli nezávislý test produktů ani konkrétní nabídka obchodů. Články píšu sám podle vlastních zkušeností s výběrem dárků. Ceny a dostupnost se mění, proto je před nákupem vždy ověř u prodejce.</p>
-<h2>Jak se web financuje</h2>
-<p>Web je zdarma a bez registrace. Odkazy na Slevomat jsou partnerské (affiliate): pokud přes ně uděláš nákup, mohu získat provizi, pro tebe se cena nemění. Odkazy na Alzu, Decathlon a další obchody jsou v současnosti běžné odkazy bez affiliate parametrů. Do budoucna mohou na webu přibýt reklamy, vždy až po tvém souhlasu s cookies.</p>
-<h2>Spolupráce s obchodními partnery</h2>
-<p>Projekt Nejlepší dárek je tematický průvodce výběrem dárků. Návštěvníkům pomáhá zúžit výběr podle příležitosti, zájmů obdarovaného, typu dárku a rozpočtu. Smyslem projektu je nabídnout užitečnou inspiraci a propojit ji s možností prohlédnout si odpovídající nabídku u prodejců.</p>
-<p>Mám zájem o spolupráci s e-shopy, jejichž sortiment odpovídá tématům webu, například elektronice, domácnosti, volnému času a dárkovému zboží. Konkrétní podoba propagace se vždy řídí pravidly daného partnerského programu a předchozím schválením obchodníka.</p>
-<p>Pokud bude odkaz na obchod partnerský (affiliate), bude to návštěvníkům srozumitelně oznámeno. Při uskutečnění nákupu přes takový odkaz může provozovatel získat provizi; cena pro zákazníka se tím nezvyšuje. Partnerská spolupráce sama o sobě nezaručuje umístění produktu v doporučeních. Tipy mají vycházet především z relevance pro zadané preference a rozpočet.</p>
-<p>Pro nabídky spolupráce, dotazy obchodních partnerů nebo žádosti o doplnění informací napište na <a href="mailto:nejlepsi.darek@email.cz">nejlepsi.darek@email.cz</a>.</p>
-<p>Více o zpracování údajů najdeš v <a href="/zasady-ochrany-osobnich-udaju/">zásadách ochrany osobních údajů</a> a <a href="/cookies/">cookies</a>.</p></article></main><footer><div class="wrap"><div class="foot-grid">
-<div><div class="foot-brand"><img src="/favicon.svg" alt="Logo Nejlepší dárek" width="36" height="36"> Nejlepší dárek</div><p style="margin:10px 0 0;max-width:300px">Inspirace pro každou příležitost. Zdarma a bez registrace.</p></div>
-<div class="foot-col"><b>Web</b><a href="/#jak">Jak to funguje</a><a href="/blog/">Blog</a><a href="/#faq">Časté dotazy</a><a href="/#autor">O autorovi</a><a href="/o-provozovateli/">O provozovateli</a></div>
-<div class="foot-col"><b>Právní</b><a href="/zasady-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><a href="/cookies/">Cookies</a><a href="/podminky-pouzivani/">Podmínky používání</a></div>
-<div class="foot-col"><b>Kontakt</b><span>Provozovatel: Adam Schauer</span><a href="mailto:nejlepsi.darek@email.cz">nejlepsi.darek@email.cz</a><a href="/#kontakt">Kontaktní formulář</a></div>
-</div><div class="foot-note"><p>Doporučení jsou orientační a ceny se mohou měnit. Před nákupem ověřte aktuální informace u prodejce.</p><p>© Nejlepší dárek</p></div></div></footer>
-<button class="report-fab" id="reportOpen" type="button" aria-haspopup="dialog" aria-controls="reportDialog">
-    <span aria-hidden="true">⚑</span> Nahlásit chybu
-  </button>
-  <div class="report-backdrop" id="reportDialog" hidden>
-    <section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
-      <button class="report-close" id="reportClose" type="button" aria-label="Zavřít">×</button>
-      <span class="eyebrow">💬 Pomoz nám web vylepšit</span>
-      <h2 id="reportTitle">Nahlásit chybu</h2>
-      <p>Popiš, co nefunguje nebo co se ti na webu zobrazilo špatně. Hlášení odešleme přímo správci webu.</p>
-      <label for="reportMessage">Co se stalo?</label>
-      <textarea id="reportMessage" rows="5" placeholder="Například: Po výběru rozpočtu se mi zobrazily nevhodné tipy…"></textarea>
-      <p class="report-hint">Hlášení bude odesláno správci webu. Nepiš sem prosím žádné citlivé osobní údaje.</p>
-      <label class="report-honeypot" aria-hidden="true">Nevyplňujte toto pole<input id="reportWebsite" type="text" tabindex="-1" autocomplete="off"></label>
-      <button class="primary-btn report-submit" id="reportCopy" type="button">Odeslat hlášení</button>
-      <p class="report-status" id="reportStatus" role="status" aria-live="polite"></p>
-    </section>
-  </div>
-<script src="/assets/report.js" defer></script>
-
-<script>
-  // Seznam SSP: vyžádat obě reklamní zóny až po vložení jejich HTML elementů.
   if (window.sssp && typeof window.sssp.getAds === "function") {
-    window.sssp.getAds([
-      { zoneId: 441131, id: "ssp-zone-441131" },
-      { zoneId: 441134, id: "ssp-zone-441134" }
-    ]);
+    requestAds();
   } else {
-    window.addEventListener("load", function () {
-      if (window.sssp && typeof window.sssp.getAds === "function") {
-        window.sssp.getAds([
-          { zoneId: 441131, id: "ssp-zone-441131" },
-          { zoneId: 441134, id: "ssp-zone-441134" }
-        ]);
-      }
-    });
+    window.addEventListener("load", requestAds, { once: true });
   }
+})();
 </script>
 
 </body>
