@@ -399,6 +399,7 @@
 }
 </style>
 
+<script src="https://ssp.seznam.cz/static/js/ssp.js"></script>
 </head>
 <body>
   <div class="topbar"><button class="js-start" type="button">🎁 Najdi dárek za minutu – zdarma a bez registrace <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -1202,32 +1203,24 @@
   var requested = false;
   function requestSeznamAds() {
     if (requested) return;
+    if (!window.sssp || typeof window.sssp.getAds !== "function") {
+      console.error("Seznam SSP: ssp.js není dostupný.");
+      return;
+    }
     requested = true;
-    var script = document.createElement("script");
-    script.src = "https://ssp.seznam.cz/static/js/ssp.js";
-    script.onload = function () {
-      if (!window.sssp || typeof window.sssp.getAds !== "function") {
-        console.error("Seznam SSP: výdejový skript se nepodařilo inicializovat.");
-        return;
-      }
-      window.sssp.getAds([
-        { zoneId: 441131, id: "ssp-zone-441131", width: 300, height: 250 },
-        { zoneId: 441134, id: "ssp-zone-441134", width: 300, height: 250 }
-      ]);
-    };
-    script.onerror = function () {
-      requested = false;
-      console.error("Seznam SSP: výdejový skript se nepodařilo načíst.");
-    };
-    document.head.appendChild(script);
+    window.sssp.getAds([
+      { zoneId: 441131, id: "ssp-zone-441131", width: 300, height: 250 },
+      { zoneId: 441134, id: "ssp-zone-441134", width: 300, height: 250 }
+    ]);
   }
 
   function handleConsent(tcData, success) {
     if (!success || !tcData) return;
-    /* V EHP spouštíme SSP až po souhlasu s ukládáním/přístupem do zařízení (TCF Purpose 1).
-       Mimo působnost GDPR lze reklamu načíst standardně. */
+    if (tcData.eventStatus !== "tcloaded" &&
+        tcData.eventStatus !== "useractioncomplete") return;
     if (tcData.gdprApplies === false ||
-        (tcData.purpose && tcData.purpose.consents && tcData.purpose.consents[1] === true)) {
+        (tcData.purpose && tcData.purpose.consents &&
+         tcData.purpose.consents[1] === true)) {
       requestSeznamAds();
     }
   }
@@ -1235,7 +1228,7 @@
   if (typeof window.__tcfapi === "function") {
     window.__tcfapi("addEventListener", 2, handleConsent);
   } else {
-    console.warn("Seznam SSP: čeká se na TCF rozhraní CMP; reklama zatím nebyla vyžádána.");
+    console.error("Seznam SSP: CMP neposkytuje TCF rozhraní; reklama nebyla vyžádána.");
   }
 })();
 </script>
