@@ -392,10 +392,17 @@
   width: 300px;
   height: 250px;
 }
-.ssp-ad-rail-left { left: calc(50% - 860px); }
-.ssp-ad-rail-right { right: calc(50% - 860px); }
-@media (min-width: 1760px) {
+.ssp-ad-rail-left { left: max(20px, calc(50% - 870px)); }
+.ssp-ad-rail-right { right: max(20px, calc(50% - 870px)); }
+/* Na notebooku rezervujeme pro reklamy 300 px po obou stranách
+   a 10 px mezeru od hlavního obsahu, aby se nic nepřekrývalo. */
+@media (min-width: 1380px) {
   .ssp-ad-rail { display: block; }
+  body > main {
+    width: auto;
+    max-width: min(1100px, calc(100vw - 660px));
+    box-sizing: border-box;
+  }
 }
 </style>
 
