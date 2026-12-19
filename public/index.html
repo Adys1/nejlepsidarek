@@ -377,35 +377,47 @@
   </script>
 
 <style id="seznam-ssp-side-rails">
-/* Seznam reklamy 160 × 600 pouze v postranních pruzích. */
+/* Seznam SSP používá schválený formát 160 × 600. Na širokých obrazovkách
+   jsou zóny po stranách, na tabletech a mobilech v toku stránky. */
 .ssp-ad-rail {
   display: none;
-  position: fixed;
-  top: clamp(110px, 18vh, 220px);
   width: 160px;
   height: 600px;
-  z-index: 12;
   overflow: hidden;
   box-sizing: border-box;
+  z-index: 12;
 }
 .ssp-ad-rail > div {
   width: 160px;
   height: 600px;
 }
-.ssp-ad-rail-left { left: max(12px, calc(50% - 600px)); }
-.ssp-ad-rail-right { right: max(12px, calc(50% - 600px)); }
-/* Reklamy se ukážou po stranách už od šířky 900 px; na menších displejích zůstanou skryté. */
-@media (min-width: 900px) {
-  .ssp-ad-rail { display: block; left: 12px; right: 12px; }
-  .ssp-ad-rail-left { right: auto; }
-  .ssp-ad-rail-right { left: auto; }
-  body > main {
-    width: calc(100vw - 380px);
-    max-width: 1100px;
-    box-sizing: border-box;
-    margin-left: auto;
-    margin-right: auto;
+@media (min-width: 1200px) {
+  .ssp-ad-rail {
+    display: block;
+    position: fixed;
+    top: clamp(110px, 18vh, 220px);
   }
+  .ssp-ad-rail-left { left: max(12px, calc((100vw - 1100px) / 2 - 172px)); }
+  .ssp-ad-rail-right { right: max(12px, calc((100vw - 1100px) / 2 - 172px)); }
+}
+@media (max-width: 1199px) {
+  .ssp-ad-mobile {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 600px;
+    margin: 24px auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+  .ssp-ad-mobile .ssp-ad-rail {
+    display: block;
+    position: static;
+    flex: 0 0 160px;
+  }
+}
+@media (min-width: 1200px) {
+  .ssp-ad-mobile { display: none; }
 }
 </style>
 
@@ -432,8 +444,10 @@
 <div class="ssp-ad-rail ssp-ad-rail-left" aria-label="Reklama">
   <div id="ssp-zone-441173"></div>
 </div>
-<div class="ssp-ad-rail ssp-ad-rail-right" aria-label="Reklama">
-  <div id="ssp-zone-441176"></div>
+<div class="ssp-ad-mobile" aria-label="Reklama">
+  <div class="ssp-ad-rail ssp-ad-rail-right">
+    <div id="ssp-zone-441176"></div>
+  </div>
 </div>
 
 
