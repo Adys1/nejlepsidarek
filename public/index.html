@@ -388,6 +388,40 @@
     @media(max-width:850px){.sm-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:500px){.sm-heading{align-items:flex-start}.sm-arrows{padding-top:10px}.sm-track{grid-template-columns:1fr 1fr}.sm-photo{height:115px}.sm-info{padding:11px}.sm-info strong{font-size:.86rem}}
 
+
+    /* Přepínač světlého a tmavého vzhledu */
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:9px 13px;font-size:.9rem;font-weight:750;cursor:pointer}
+    .theme-toggle:hover{border-color:var(--navy2)}
+    .theme-toggle:focus-visible{outline:3px solid #ffbd3e;outline-offset:3px}
+    [data-theme="dark"]{
+      color-scheme:dark;
+      --navy:#c4c0ff;--navy2:#a9a3ff;--ink:#f0effb;--muted:#b7b5ca;
+      --paper:#222237;--bg:#151522;--line:#39394f;--yellow2:#473b27;
+      --green:#75d6a8;--shadow:0 18px 55px rgba(0,0,0,.28);
+    }
+    [data-theme="dark"] .site-header{background:rgba(21,21,34,.94)}
+    [data-theme="dark"] .nav a{color:var(--ink)}
+    [data-theme="dark"] .answer,[data-theme="dark"] .results-toolbar,
+    [data-theme="dark"] .product-card,[data-theme="dark"] .faq-item,
+    [data-theme="dark"] .step,[data-theme="dark"] .pick,
+    [data-theme="dark"] .theme-toggle,[data-theme="dark"] .report-fab,
+    [data-theme="dark"] .report-dialog{background:var(--paper);color:var(--ink);border-color:var(--line)}
+    [data-theme="dark"] .answer:hover,[data-theme="dark"] .toolbar-btn.is-ghost:hover,
+    [data-theme="dark"] .pick:hover{background:#2d2b45}
+    [data-theme="dark"] .sec-alt{background:#1d1d30}
+    [data-theme="dark"] .pill,[data-theme="dark"] .chip,
+    [data-theme="dark"] .product-tags span,[data-theme="dark"] .product-icon,
+    [data-theme="dark"] .secondary-btn{background:#302e49;color:#e5e2ff}
+    [data-theme="dark"] .product-photo{background:#302e49}
+    [data-theme="dark"] .buy-btn{background:#514b9a;color:#fff}
+    [data-theme="dark"] .buy-btn:hover{background:#625bb0}
+    [data-theme="dark"] .toolbar-btn.is-ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+    [data-theme="dark"] .report-dialog textarea{background:#191927;color:var(--ink);border-color:var(--line)}
+    [data-theme="dark"] .empty-state{background:var(--paper);border-color:var(--line);color:var(--muted)}
+    [data-theme="dark"] .arrows button{background:var(--paper);color:var(--ink);border-color:var(--line)}
+    [data-theme="dark"] .topbar{background:#10101c}
+    @media(max-width:850px){.theme-toggle{padding:8px 10px;font-size:.82rem}}
+
   </style>
   <!-- Reklamní skript AdSense je dočasně vypnutý. Znovu jej zapni až po nastavení certifikované CMP a správného souhlasu pro EHP. -->
   <!-- Google tag / měření -->
@@ -456,6 +490,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="/" aria-label="Nejlepší dárek – úvodní stránka"><img class="brand-logo" src="/favicon.svg" alt="Logo Nejlepší dárek" width="45" height="45"> <span>Nejlepší dárek</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý režim" aria-pressed="false"><span aria-hidden="true">🌙</span><span id="themeToggleText">Tmavý režim</span></button>
       <nav class="nav" aria-label="Hlavní menu">
         <a href="#jak" data-home>Jak to funguje</a>
         <a href="#vyber" data-home>Pro koho</a>
@@ -1288,6 +1323,35 @@
   } else {
     console.error("Seznam SSP: CMP neposkytuje TCF rozhraní; reklama nebyla vyžádána.");
   }
+})();
+</script>
+
+
+<script id="theme-switcher">
+(function(){
+  const root=document.documentElement;
+  const button=document.getElementById("themeToggle");
+  const label=document.getElementById("themeToggleText");
+  if(!button||!label)return;
+  let saved=null;
+  try{saved=localStorage.getItem("nejlepsi-darek-theme");}catch(e){}
+  const systemDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  function applyTheme(theme){
+    const dark=theme==="dark";
+    root.dataset.theme=dark?"dark":"light";
+    button.setAttribute("aria-pressed",String(dark));
+    button.setAttribute("aria-label",dark?"Přepnout na světlý režim":"Přepnout na tmavý režim");
+    label.textContent=dark?"Světlý režim":"Tmavý režim";
+    button.querySelector("span[aria-hidden]").textContent=dark?"☀️":"🌙";
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=dark?"#151522":"#12336E";
+  }
+  applyTheme(saved==="dark"||saved==="light"?saved:(systemDark?"dark":"light"));
+  button.addEventListener("click",function(){
+    const next=root.dataset.theme==="dark"?"light":"dark";
+    applyTheme(next);
+    try{localStorage.setItem("nejlepsi-darek-theme",next);}catch(e){}
+  });
 })();
 </script>
 
