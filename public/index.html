@@ -1147,7 +1147,18 @@
       const interest=answers.interest==="Nevím"?"":answers.interest.toLowerCase();
       const type=answers.type.startsWith("Nevím")?"":answers.type.toLowerCase();
       const occasion=(answers.occasion||"").toLowerCase();
-      const pool=giftIdeas.filter(isOffered).map((p,index)=>{
+      const age=answers.age||"";
+      const childAge=["0–3 roky","4–6 let","7–12 let"].includes(age);
+      const teenAge=age==="13–17 let";
+      const adultOnlyForChildren=/pro dospělé|pánský|dámský|luxusní parfém|víkend pro dva|večeře pro dva|hodinky/i;
+      const childFriendly=p=>p.kategorie.includes("dítěti")||p.kategorie.includes("hračky a zábava");
+      const pool=giftIdeas.filter(isOffered).filter(p=>{
+        // Malým dětem nikdy nenabízej výrobky výslovně určené dospělým.
+        if(childAge&&adultOnlyForChildren.test(p.nazev+" "+p.popis))return false;
+        // U věku 4–6 let vyřaď také vyloženě dospělé dopravní a sportovní vybavení.
+        if(age==="4–6 let"&&/koloběžka|elektrokoloběžka|fitness|posilovací|běžecký pás/i.test(p.nazev))return false;
+        return true;
+      }).map((p,index)=>{
         let score=0;
         const inB=p.price>=min && p.price<=max;
         if(inB)score+=5;
@@ -1155,7 +1166,12 @@
         else score-=Math.min(5,(p.price-max)/Math.max(max,1)*5);
         const forPerson=!person || p.kategorie.includes(person);
         if(person && forPerson)score+=3;
-        if(interest && p.kategorie.includes(interest))score+=5;
+        if(interest && p.kategorie.includes(interest))score+=12;
+        else if(interest)score-=3;
+        // Věk má přednost před náhodným výběrem: dětské tipy se u malých dětí řadí výš.
+        if(childAge&&childFriendly(p))score+=9;
+        if(childAge&&!childFriendly(p))score-=2;
+        if(teenAge&&childFriendly(p))score+=2;
         if(type && p.kategorie.includes(type))score+=2.5;
         if(occasion && p.prilezitost && p.prilezitost.includes(occasion))score+=3;
         if(answers.type==="Luxusní dárek" && p.kategorie.includes("luxusní dárek"))score+=2;
