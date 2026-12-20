@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#12336E">
 <script src="https://web.cmp.usercentrics.eu/tcf/stub.js"></script>
 <script id="usercentrics-cmp" src="https://web.cmp.usercentrics.eu/ui/loader.js" data-settings-id="_YSdIiLvRVES9q" async></script>
-  <meta name="description" content="Nevíš, co darovat? Odpověz na 5 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.">
+  <meta name="description" content="Nevíš, co darovat? Odpověz na 6 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.">
   <meta name="author" content="Nejlepší dárek">
   <meta name="application-name" content="Nejlepší Dárek">
   <meta name="apple-mobile-web-app-title" content="Nejlepší Dárek">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:site_name" content="Nejlepší dárek">
   <meta property="og:title" content="Nejlepší dárek – kvíz a tipy, co darovat | zdarma">
-  <meta property="og:description" content="Nevíš, co darovat? Odpověz na 5 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.">
+  <meta property="og:description" content="Nevíš, co darovat? Odpověz na 6 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.">
   <meta property="og:url" content="https://nejlepsidarek.darkomat.workers.dev/">
   <meta property="og:image" content="https://nejlepsidarek.darkomat.workers.dev/og-nejlepsi-darek-logo.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
   <!-- Náhled při sdílení na X/Twitteru -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nejlepší dárek – kvíz a tipy, co darovat | zdarma">
-  <meta name="twitter:description" content="Nevíš, co darovat? Odpověz na 5 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.">
+  <meta name="twitter:description" content="Nevíš, co darovat? Odpověz na 6 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.">
   <meta name="twitter:image" content="https://nejlepsidarek.darkomat.workers.dev/og-nejlepsi-darek-logo.png">
 
   <script type="application/ld+json">
@@ -81,7 +81,7 @@
       "@id": "https://nejlepsidarek.darkomat.workers.dev/#webpage",
       "url": "https://nejlepsidarek.darkomat.workers.dev/",
       "name": "Nejlepší dárek – kvíz a tipy, co darovat | zdarma",
-      "description": "Nevíš, co darovat? Odpověz na 5 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.",
+      "description": "Nevíš, co darovat? Odpověz na 6 otázek a získej tipy na dárek podle toho, komu ho kupuješ, příležitosti a rozpočtu. Zdarma a bez registrace.",
       "inLanguage": "cs-CZ",
       "isPartOf": {
         "@id": "https://nejlepsidarek.darkomat.workers.dev/#website"
@@ -559,7 +559,7 @@
     <section class="hero2">
       <div class="wrap hero-grid">
         <div>
-          <span class="pill">Zdarma · bez registrace · 5 otázek</span>
+          <span class="pill">Zdarma · bez registrace · 6 otázek</span>
           <h1>Jaký dárek udělá největší radost?</h1>
           <p class="lead">Odpověz na pět krátkých otázek. Do minuty víš, co darovat, a kde to najdeš.</p>
           <div class="cta-row">
@@ -591,7 +591,7 @@
       <div class="wrap">
         <h2>Jak to funguje</h2>
         <div class="steps">
-          <div class="step"><div class="step-n">1</div><h3>Odpovíš na 5 otázek</h3><p>Komu dárek kupuješ, k jaké příležitosti, co ho baví a kolik chceš utratit.</p></div>
+          <div class="step"><div class="step-n">1</div><h3>Odpovíš na 6 otázek</h3><p>Komu dárek kupuješ, k jaké příležitosti, co ho baví a kolik chceš utratit.</p></div>
           <div class="step"><div class="step-n">2</div><h3>Dostaneš tipy na míru</h3><p>Žádný nekonečný seznam. Jen vybrané dárky, které odpovídají tvým odpovědím.</p></div>
           <div class="step"><div class="step-n">3</div><h3>Najdeš, kde je koupit</h3><p>U každého dárku je tlačítko „Koupit na…“, které otevře nabídku na Alze, Decathlonu nebo Slevomatu.</p></div>
         </div>
@@ -1050,6 +1050,8 @@
     const questions = [
       {key:"person",title:"Komu dárek kupuješ?",help:"Vyber, koho chceš potěšit.",options:[
         ["Mamince","👩"],["Tátovi","👨"],["Příteli / přítelkyni","💜"],["Kamarádovi / kamarádce","🧑‍🤝‍🧑"],["Dítěti","🧸"],["Babičce / dědečkovi","👵"],["Šéfovi / kolegovi","💼"],["Dalšímu člověku","🎁"]]},
+      {key:"age",title:"Kolik let je tomu, komu dárek vybíráš?",help:"Stačí přibližný věk – podle něj lépe vybereme vhodné tipy.",options:[
+        ["0–3 roky","🍼"],["4–6 let","🧸"],["7–12 let","🧩"],["13–17 let","🎮"],["18–25 let","🎓"],["26–40 let","✨"],["41–60 let","🌟"],["Více než 60 let","🌷"]]},
       {key:"occasion",title:"Jaká je příležitost?",help:"Pomůže nám vybrat správný styl dárku.",options:[
         ["Narozeniny","🎂"],["Vánoce","🎄"],["Valentýn","💌"],["Svátek","🌷"],["Maturita","🎓"],["Stěhování","🏡"],["Poděkování","🙏"],["Jiná příležitost","✨"]]},
       {key:"interest",title:"Jaký je jeho hlavní zájem?",help:"Když si nejsi jistý, můžeš zvolit „Nevím“.",options:[
@@ -1207,7 +1209,7 @@
       $("resultsTitle").textContent=`Toto jsou nejlepší dárky pro ${personPro()}`;
       $("resultsSubtitle").textContent=`${answers.budget==="Nad 5 000 Kč"?"Dárky nad 5 000 Kč":`Dárky ${answers.budget.replace(/^Do /,"do ")}`} · tipy vybrané podle zájmu a preferencí`;
       $("resultsMeta").innerHTML="";
-      [answers.occasion,answers.interest,answers.type].filter(Boolean).forEach(value=>{
+      [answers.age,answers.occasion,answers.interest,answers.type].filter(Boolean).forEach(value=>{
         const chip=document.createElement("span");chip.className="chip";chip.textContent=value;$("resultsMeta").append(chip);
       });
       const grid=$("productGrid");grid.replaceChildren();
