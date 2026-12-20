@@ -1141,57 +1141,49 @@
       if(p.platiDo && new Date(p.platiDo+"T23:59:59")<new Date())return false;
       return true;
     }
+    function normalizeMatch(value){
+      return String(value||"").toLocaleLowerCase("cs-CZ").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[–—]/g,"-").trim();
+    }
     function rankCandidates(){
       const [min,max]=budgetRange(answers.budget);
       const person=personKey(answers.person);
-      const interest=answers.interest==="Nevím"?"":answers.interest.toLowerCase();
-      const type=answers.type.startsWith("Nevím")?"":answers.type.toLowerCase();
-      const occasion=(answers.occasion||"").toLowerCase();
+      const interest=answers.interest==="Nevím"?"":normalizeMatch(answers.interest);
+      const type=answers.type.startsWith("Nevím")?"":normalizeMatch(answers.type);
+      const occasion=normalizeMatch(answers.occasion);
       const age=answers.age||"";
       const childAge=["0–3 roky","4–6 let","7–12 let"].includes(age);
       const teenAge=age==="13–17 let";
-      const adultOnlyForChildren=/pro dospělé|pánský|dámský|luxusní parfém|víkend pro dva|večeře pro dva|hodinky/i;
-      const childFriendly=p=>p.kategorie.includes("dítěti")||p.kategorie.includes("hračky a zábava");
+      const childFriendly=p=>p.kategorie.some(k=>["dite ti","dite ti","hracky a zabava"].includes(normalizeMatch(k).replace(/\\s+/g," "))) ||
+        p.kategorie.some(k=>normalizeMatch(k)==="diteti"||normalizeMatch(k)==="hracky a zabava");
+      const adultOnly=/pro dospele|pansky|damsky|parfem|vikend pro dva|vecere pro dva|hodinky|kolobezka pro dospele|elektrokolobezka|fitness|posilovaci|bezecky pas/i;
       const pool=giftIdeas.filter(isOffered).filter(p=>{
-        // Malým dětem nikdy nenabízej výrobky výslovně určené dospělým.
-        if(childAge&&adultOnlyForChildren.test(p.nazev+" "+p.popis))return false;
-        // U věku 4–6 let vyřaď také vyloženě dospělé dopravní a sportovní vybavení.
-        if(age==="4–6 let"&&/koloběžka|elektrokoloběžka|fitness|posilovací|běžecký pás/i.test(p.nazev))return false;
+        const titleAndDescription=normalizeMatch(p.nazev+" "+p.popis);
+        const categories=p.kategorie.map(normalizeMatch);
+        // Zásadní odpovědi jsou filtry, ne jen body: věk, osoba a zájem se nesmí přebít náhodou.
+        if(person&&!categories.includes(normalizeMatch(person)))return false;
+        if(interest&&!categories.includes(interest))return false;
+        if(childAge&&!childFriendly(p))return false;
+        if(childAge&&adultOnly.test(titleAndDescription))return false;
+        if(age==="4–6 let"&&/kolobezka|elektrokolobezka|fitness|posilovaci|bezecky pas/i.test(titleAndDescription))return false;
+        if(teenAge&&/pro dospele|pansky|damsky|vikend pro dva|vecere pro dva/i.test(titleAndDescription))return false;
+        if(["18–25 let","26–40 let","41–60 let","Více než 60 let"].includes(age)&&childFriendly(p)&&!categories.some(k=>["mamince","tatovi","pritelovi / pritelkyni","kamaradovi / kamaradce","babicce / ded eckovi"].includes(k)))return false;
         return true;
       }).map((p,index)=>{
-        let score=0;
-        const inB=p.price>=min && p.price<=max;
-        if(inB)score+=5;
-        else if(p.price<min)score+=Math.max(0,2-(min-p.price)/Math.max(min,1));
-        else score-=Math.min(5,(p.price-max)/Math.max(max,1)*5);
-        const forPerson=!person || p.kategorie.includes(person);
-        if(person && forPerson)score+=3;
-        if(interest && p.kategorie.includes(interest))score+=12;
-        else if(interest)score-=3;
-        // Věk má přednost před náhodným výběrem: dětské tipy se u malých dětí řadí výš.
-        if(childAge&&childFriendly(p))score+=9;
-        if(childAge&&!childFriendly(p))score-=2;
+        const inB=p.price>=min&&p.price<=max;
+        let score=inB?10:Math.max(0,5-Math.abs(p.price-(min===0?max:(min+Math.min(max, min*1.5))/2))/Math.max(max===Infinity?min||1:max,1));
+        const categories=p.kategorie.map(normalizeMatch);
+        if(type&&categories.includes(type))score+=3;
+        if(occasion&&Array.isArray(p.prilezitost)&&p.prilezitost.map(normalizeMatch).includes(occasion))score+=2;
+        if(childAge&&childFriendly(p))score+=8;
         if(teenAge&&childFriendly(p))score+=2;
-        if(type && p.kategorie.includes(type))score+=2.5;
-        if(occasion && p.prilezitost && p.prilezitost.includes(occasion))score+=3;
-        if(answers.type==="Luxusní dárek" && p.kategorie.includes("luxusní dárek"))score+=2;
-        if(answers.type==="Zážitek" && p.kategorie.includes("zážitek"))score+=4;
-        if(answers.type==="Osobní dárek" && p.kategorie.includes("osobní dárek"))score+=2;
-        if(answers.type==="Zábavný dárek" && p.kategorie.includes("zábavný dárek"))score+=3;
-        if(answers.type==="Praktický dárek" && p.kategorie.includes("praktický dárek"))score+=3;
-        return {...p,index,score,inB,forPerson};
-      });
-      // Nejdřív dárky pro danou osobu; ostatní jen když by jich nebylo dost.
-      let candidates=pool.filter(p=>p.forPerson);
-      if(candidates.length<POCET_TIPU)candidates=candidates.concat(pool.filter(p=>!p.forPerson));
-      // Co jsme ukázali nedávno, jde dolů; čím je to déle, tím menší trest. Nic se nemaže najednou.
-      const penalty=p=>{const t=recentlyShown.get(p.nazev);return t===undefined?0:Math.max(0,9-2.5*(showTick-t));};
-      return candidates
-        .map(p=>({...p,rank:p.score+Math.random()*5-penalty(p)}))
-        .sort((a,b)=>(b.inB-a.inB)||(b.forPerson-a.forPerson)||(b.rank-a.rank));
+        const penalty=p=>{const t=recentlyShown.get(p.nazev);return t===undefined?0:Math.max(0,5-1.5*(showTick-t));};
+        return {...p,index,score,inB,forPerson:true,rank:score-penalty(p)};
+      }).sort((a,b)=>(b.inB-a.inB)||(b.rank-a.rank)||a.nazev.localeCompare(b.nazev,"cs"));
+      return pool;
     }
     // Z pořadí vybere 12 tipů; dárky, které prodejce nemá, přeskočí a nahradí dalšími v pořadí.
     function pickItems(ranked,unavailable){
+      // Nikdy nedoplňuj počet tipů produkty, které nesplňují zadaný věk, osobu nebo zájem.
       const chosen=ranked.filter(p=>!unavailable.has(p.nazev)).slice(0,POCET_TIPU);
       showTick++;
       chosen.forEach(p=>recentlyShown.set(p.nazev,showTick));
@@ -1246,6 +1238,13 @@
       if(AVAILABILITY_API_URL)$("resultsCount").textContent="Ověřuji dostupnost dárků…";
       const avail=await checkAvailability(ranked.slice(0,40));
       const items=pickItems(ranked,avail.unavailable);
+      if(!items.length){
+        $("resultsCount").textContent="Pro tuto kombinaci odpovědí zatím nemáme dostatečně vhodné tipy. Nechceme ti ukazovat nesouvisející nebo věkově nevhodné dárky. Zkus změnit zájem, rozpočet nebo osobu.";
+        const empty=document.createElement("p");empty.className="empty-results";empty.textContent="Zkus se vrátit o krok zpět a upravit některou odpověď.";
+        $("productGrid").append(empty);
+        $("resultsSubtitle").textContent="Výběr podle tvých odpovědí";
+        return;
+      }
       const [budgetMin,budgetMax]=budgetRange(answers.budget);
       const hasBudgetMatch=items.some(item=>item.price>=budgetMin && item.price<=budgetMax);
       $("resultsCount").textContent=hasBudgetMatch
