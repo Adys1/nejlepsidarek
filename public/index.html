@@ -1166,7 +1166,6 @@
         if(childAge&&adultOnly.test(titleAndDescription))return false;
         if(age==="4–6 let"&&/kolobezka|elektrokolobezka|fitness|posilovaci|bezecky pas/i.test(titleAndDescription))return false;
         if(teenAge&&/pro dospele|pansky|damsky|vikend pro dva|vecere pro dva/i.test(titleAndDescription))return false;
-        if(["18–25 let","26–40 let","41–60 let","Více než 60 let"].includes(age)&&childFriendly(p)&&!categories.some(k=>["mamince","tatovi","pritelovi / pritelkyni","kamaradovi / kamaradce","babicce / ded eckovi"].includes(k)))return false;
         return true;
       }).map((p,index)=>{
         const inB=p.price>=min&&p.price<=max;
