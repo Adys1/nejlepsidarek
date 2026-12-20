@@ -534,7 +534,6 @@
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="/" aria-label="Nejlepší dárek – úvodní stránka"><img class="brand-logo" src="/favicon.svg" alt="Logo Nejlepší dárek" width="45" height="45"> <span>Nejlepší dárek</span></a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý režim" aria-pressed="false"><span aria-hidden="true">🌙</span><span id="themeToggleText">Tmavý režim</span></button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       <nav class="nav" id="mainNav" aria-label="Hlavní menu">
         <a href="#jak" data-home>Jak to funguje</a>
@@ -1374,57 +1373,33 @@
 
 <script id="theme-switcher">
 (function(){
-  const root=document.documentElement;
-  const button=document.getElementById("themeToggle");
-  const label=document.getElementById("themeToggleText");
-  if(!button||!label)return;
   const menuButton=document.getElementById("menuToggle");
   const nav=document.getElementById("mainNav");
-  if(menuButton&&nav){
-    menuButton.addEventListener("click",function(){
-      const open=nav.classList.toggle("is-open");
-      menuButton.setAttribute("aria-expanded",String(open));
-      menuButton.querySelector("span[aria-hidden]").textContent=open?"✕":"☰";
-      menuButton.lastChild.textContent=open?" Zavřít":" Menu";
-    });
-    nav.querySelectorAll("a,button").forEach(function(item){
-      item.addEventListener("click",function(){
-        if(window.matchMedia("(max-width: 800px)").matches){
-          nav.classList.remove("is-open");
-          menuButton.setAttribute("aria-expanded","false");
-          menuButton.querySelector("span[aria-hidden]").textContent="☰";
-          menuButton.lastChild.textContent=" Menu";
-        }
-      });
-    });
-    document.addEventListener("keydown",function(event){
-      if(event.key==="Escape"&&nav.classList.contains("is-open")){
+  if(!menuButton||!nav)return;
+  menuButton.addEventListener("click",function(){
+    const open=nav.classList.toggle("is-open");
+    menuButton.setAttribute("aria-expanded",String(open));
+    menuButton.querySelector("span[aria-hidden]").textContent=open?"✕":"☰";
+    menuButton.lastChild.textContent=open?" Zavřít":" Menu";
+  });
+  nav.querySelectorAll("a,button").forEach(function(item){
+    item.addEventListener("click",function(){
+      if(window.matchMedia("(max-width: 800px)").matches){
         nav.classList.remove("is-open");
         menuButton.setAttribute("aria-expanded","false");
         menuButton.querySelector("span[aria-hidden]").textContent="☰";
         menuButton.lastChild.textContent=" Menu";
-        menuButton.focus();
       }
     });
-  }
-  let saved=null;
-  try{saved=localStorage.getItem("nejlepsi-darek-theme");}catch(e){}
-  const systemDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
-  function applyTheme(theme){
-    const dark=theme==="dark";
-    root.dataset.theme=dark?"dark":"light";
-    button.setAttribute("aria-pressed",String(dark));
-    button.setAttribute("aria-label",dark?"Přepnout na světlý režim":"Přepnout na tmavý režim");
-    label.textContent=dark?"Světlý režim":"Tmavý režim";
-    button.querySelector("span[aria-hidden]").textContent=dark?"☀️":"🌙";
-    const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=dark?"#151522":"#12336E";
-  }
-  applyTheme(saved==="dark"||saved==="light"?saved:(systemDark?"dark":"light"));
-  button.addEventListener("click",function(){
-    const next=root.dataset.theme==="dark"?"light":"dark";
-    applyTheme(next);
-    try{localStorage.setItem("nejlepsi-darek-theme",next);}catch(e){}
+  });
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&nav.classList.contains("is-open")){
+      nav.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded","false");
+      menuButton.querySelector("span[aria-hidden]").textContent="☰";
+      menuButton.lastChild.textContent=" Menu";
+      menuButton.focus();
+    }
   });
 })();
 </script>
