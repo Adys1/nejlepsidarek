@@ -200,13 +200,13 @@
     .product-card{background:white;border:1px solid var(--line);border-radius:19px;padding:21px;display:flex;flex-direction:column;min-height:280px;box-shadow:0 8px 25px rgba(37,34,91,.045)}
     .product-photo{width:100%;height:150px;border-radius:15px;background:#f6f6fa;display:grid;place-items:center;margin-bottom:14px;overflow:hidden}
     .product-photo img{max-width:100%;max-height:100%;object-fit:contain}
-    .product-icon{width:49px;height:49px;border-radius:15px;background:#f2f0ff;display:grid;place-items:center;font-size:1.65rem;margin-bottom:14px}
+    .product-icon{width:100%;height:150px;border-radius:15px;background:#f2f0ff;display:grid;place-items:center;font-size:2.5rem;margin-bottom:14px;flex:none}
     .product-card h3{font-size:1.1rem;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em}
     .product-card p{color:var(--muted);font-size:.91rem;margin:0 0 14px}
     .product-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:14px}
     .product-tags span{font-size:.72rem;background:#f6f6fa;color:#65647a;padding:5px 8px;border-radius:99px}
     .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-    .price{font-weight:850;color:var(--navy);font-size:1.06rem}
+    .price-wrap{display:flex;flex-direction:column;gap:2px}.price-label{font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.price{font-weight:850;color:var(--navy);font-size:1.06rem}
     .for-whom{font-size:.76rem;color:var(--muted);text-align:right}
     .buy-btn{display:block;text-decoration:none;text-align:center;background:var(--navy);color:white;padding:11px 14px;border-radius:11px;font-weight:800}
     .buy-btn:hover{background:var(--navy2)}
@@ -1204,6 +1204,19 @@
     // Odpovědi na „Komu?“ jsou ve 3. pádu; po předložce „pro“ je potřeba 4. pád.
     const PERSON_PRO={"Mamince":"maminku","Tátovi":"tátu","Příteli / přítelkyni":"přítele / přítelkyni","Kamarádovi / kamarádce":"kamaráda / kamarádku","Dítěti":"dítě","Babičce / dědečkovi":"babičku / dědečka","Šéfovi / kolegovi":"šéfa / kolegu","Dalšímu člověku":"dalšího člověka"};
     function personPro(){return PERSON_PRO[answers.person]||answers.person.toLowerCase();}
+    // Ilustrační produktové fotografie. Pokud se externí obrázek nenačte, zůstane emoji.
+    const PRODUCT_IMAGES={
+      "Dárková sada výběrových čajů":"https://creano.com/cdn/shop/files/B0BKT9Y94V.MAIN_94808413-8f49-4a3d-8c2b-96692275b789.jpg?v=1761536149&width=1000",
+      "Elegantní termohrnek":"https://alfi.de/cdn/shop/files/alfi-5578322038-iso-coffee-mug-pro-thermobecher-champagne-mat-380ml-1.jpg?v=1772597829&width=1280",
+      "Dárkový kosmetický set":"https://static.thcdn.com/images/large/original/productimg/1600/1600/11331407-6734426803645147.jpg",
+      "Bezdrátová powerbanka":"https://totallybranded.co.uk/cdn/shop/files/a89e9b19-7342-495e-b7fa-1ee57d73872b.jpg?v=1746028319",
+      "Kreativní sada pro děti":"https://penstore.com/bilder/artiklar/zoom/132039_1.jpg?m=1718091693",
+      "Rodinná desková hra":"https://down-sg.img.susercontent.com/file/sg-11134301-825as-mft8yasw5edp94",
+      "Sada na pěstování bylinek":"https://marisgardens.com/cdn/shop/products/98de163f95da63d4e32718425b1abe73259651ec50663af74d550d2a1939627d.jpg?v=1715422341&width=1445",
+      "Masážní a relaxační polštářek":"https://contents.mediadecathlon.com/m19525628/k%24eed2db4eb29222eedb2219468089a168/picture.jpg?f=3000x0&format=auto",
+      "Bezdrátová sluchátka":"https://images.hitpaw.com/topics/ai-photo-tips/professional-product-mockup-wireless-headphones.jpg",
+      "Dárkový box s delikatesami":"https://static.wixstatic.com/media/2b8111_b834350f4aca4cdba7291ee7f51ffe61~mv2.png/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/2b8111_b834350f4aca4cdba7291ee7f51ffe61~mv2.png"
+    };
     async function showResults(){
       quiz.hidden=true;results.hidden=false;
       $("resultsTitle").textContent=`Toto jsou nejlepší dárky pro ${personPro()}`;
@@ -1222,21 +1235,25 @@
       $("resultsCount").textContent=hasBudgetMatch
         ? `Vybrali jsme ${items.length} tipů v tvém rozpočtu nebo podle tvých preferencí.`
         : `Nenašli jsme přesnou shodu v tomto rozpočtu. Tady jsou nejbližší tipy – cenu si před nákupem ověř.`;
+      $("resultsCount").textContent+=" Fotografie jsou ilustrační a ceny orientační; aktuální cenu i podobu produktu ověř u prodejce.";
       if(avail.configured&&!avail.checked)$("resultsCount").textContent+=" Dostupnost se teď nepodařilo ověřit, před nákupem ji zkontroluj.";
       items.forEach(p=>{
         const card=document.createElement("article");card.className="product-card";
         const icon=document.createElement("div");icon.className="product-icon";icon.textContent=p.ikona;icon.setAttribute("aria-hidden","true");
-        // Fotka produktu: použije se jen z ověřené služby (nebo pole "obrazek") a jen pokud se skutečně načte; jinak zůstane ikona.
-        const imgUrl=(avail.images&&avail.images.get(p.nazev))||p.obrazek;
-        if(imgUrl&&/^https:\/\//.test(imgUrl)){const img=new Image();img.alt=p.nazev;img.loading="lazy";img.referrerPolicy="no-referrer";img.onload=()=>{icon.className="product-photo";icon.replaceChildren(img);icon.removeAttribute("aria-hidden");};img.src=imgUrl;}
+        // Přednost má fotografie z ověřovací služby, potom fotografie u produktu a nakonec ilustrační snímek.
+        const imgUrl=(avail.images&&avail.images.get(p.nazev))||p.obrazek||PRODUCT_IMAGES[p.nazev];
+        if(imgUrl&&/^https:\/\//.test(imgUrl)){const img=new Image();img.alt="Ilustrační fotografie: "+p.nazev;img.loading="lazy";img.referrerPolicy="no-referrer";img.onload=()=>{icon.className="product-photo";icon.replaceChildren(img);icon.removeAttribute("aria-hidden");};img.onerror=()=>{icon.className="product-icon";};img.src=imgUrl;}
         const title=document.createElement("h3");title.textContent=p.nazev;
         const desc=document.createElement("p");desc.textContent=p.popis;
         const tags=document.createElement("div");tags.className="product-tags";
         const category=document.createElement("span");category.textContent=cardCategory(p);tags.append(category);
         const bottom=document.createElement("div");bottom.className="product-bottom";
+        const priceWrap=document.createElement("div");priceWrap.className="price-wrap";
+        const priceLabel=document.createElement("span");priceLabel.className="price-label";priceLabel.textContent="Orientační cena";
         const price=document.createElement("span");price.className="price";price.textContent=p.cena;
+        priceWrap.append(priceLabel,price);
         const who=document.createElement("span");who.className="for-whom";who.textContent=`Pro: ${personPro()}`;
-        bottom.append(price,who);
+        bottom.append(priceWrap,who);
         const link=document.createElement("a");link.className="buy-btn";link.target="_blank";link.rel="noopener noreferrer";
         const ICON='<svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
         const decathlonDarky=["Dětské brusle","Dětské kolo","Elektrokoloběžka","Fitness náramek","Koloběžka pro dospělé","Koloběžka pro děti","Sportovní batoh","Sportovní hodinky s GPS","Sportovní láhev a ručník","Sportovní čelenka a pásek","Stan a spacáky","Stan pro dva"];
