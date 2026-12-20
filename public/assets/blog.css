@@ -82,3 +82,13 @@ footer a{color:#deddf2;text-decoration:none}footer a:hover{color:var(--yellow)}
 .dd-menu a:hover{background:#f2f0ff}
 .nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{display:block}
 @media(max-width:800px){.nav-dd{display:none}}
+
+/* Dva postranni reklamni sloty v clancich */
+.page{max-width:1320px}
+.post-layout{display:grid;grid-template-columns:minmax(120px,160px) minmax(0,780px) minmax(120px,160px);justify-content:center;align-items:start;gap:22px}
+.post-layout .post{min-width:0}
+.ad-slot{position:sticky;top:112px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px 10px;border:1px dashed #c9c7dc;border-radius:16px;background:rgba(255,255,255,.72);color:#77758a;text-align:center}
+.ad-slot::before{content:"REKLAMA";font-size:.64rem;letter-spacing:.13em;font-weight:800;color:#9997aa}
+.ad-slot span{font-size:.78rem;line-height:1.45}
+.ad-slot small{font-size:.68rem;color:#aaa8b8}
+@media(max-width:1120px){.post-layout{grid-template-columns:minmax(0,780px)}.ad-slot{display:none}}
